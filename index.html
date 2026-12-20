@@ -105,7 +105,7 @@ a{color:#17231F}a:hover{color:#000}
 </div>
 </section>
 
-<section id="sobre" style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px)">
+<section id="sobre" style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px)">
 <div class="rv" style="background: #F6F8F7; border: 1px solid #FFFFFF; border-radius: 28px; padding: clamp(20px, 3vw, 32px); display: flex; flex-wrap: wrap; gap: 28px; align-items: center; box-shadow: 0 20px 50px rgba(23,35,31,.08)">
 <img src="img/bruno-avatar.webp" alt="Retrato de Bruno Lopes" style="flex: 0 0 auto; width: 128px; height: 128px; border-radius: 50%; object-fit: cover; border: 6px solid #E9ECEA">
 <div style="flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
@@ -305,8 +305,8 @@ var r=document.querySelector('button.row');if(r)groups.push(r.parentElement.pare
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
 groups.forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--i',i)});if(g.getBoundingClientRect().top<innerHeight*.9){g.classList.add('st','in')}else{g.classList.add('st');io.observe(g)}})})();
 // foto do topo com profundidade
-(function(){var hp=document.querySelector('.hero-photo');if(!hp||RM.matches)return;var t=0;
-function f(){t=0;var y=scrollY;if(y<innerHeight*1.2)hp.style.transform='translate3d(0,'+(y*.14).toFixed(1)+'px,0)'}
+(function(){var hp=document.querySelector('.hero-photo'),mqd=matchMedia('(min-width: 900px)');if(!hp||RM.matches)return;var t=0;
+function f(){t=0;if(!mqd.matches){hp.style.transform='';return}var y=scrollY;if(y<innerHeight*1.2)hp.style.transform='translate3d(0,'+(y*.14).toFixed(1)+'px,0)'}
 addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true})})();
 
 // cartoes empilhados (computador): os de tras encolhem e escurecem; videos tocam quando visiveis
